@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RHYN Studio – Puzzle games for Android</title>
+<meta name="claude:search" content="Developer website for RHYN Studio, an indie Android studio making simple but challenging puzzle games. Shows its game Push Out, a minimalist swipe puzzle, with a link to Google Play, plus about, support email and privacy policy. Looks like an indie game studio page with a red cube logo and a grid of blocks.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="RedLogo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7FB; --surface:#FFFFFF; --ink:#101828; --muted:#566074; --line:#DDE3EE;
+  --brand:#D32F34; --on-brand:#FFFFFF; --block:#AEB6C5; --hole:#E3E8F1;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1117; --surface:#171C26; --ink:#EEF1F6; --muted:#9AA4B8; --line:#2A3242;
+  --brand:#FF6B6E; --on-brand:#0E1117; --block:#5A6476; --hole:#0A0D12; color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0E1117; --surface:#171C26; --ink:#EEF1F6; --muted:#9AA4B8; --line:#2A3242; --brand:#FF6B6E; --on-brand:#0E1117; --block:#5A6476; --hole:#0A0D12; color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:-.02em}
+.mark{position:relative;display:block;flex:none}
+.mark svg,.mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.logo .mark{width:2.4rem;height:2.4rem}
+nav a{margin-left:1.5rem;text-decoration:none;color:var(--muted);font-weight:600}
+nav a:hover{color:var(--ink)}
+.hero{padding:5rem 0 6rem;text-align:center;background:#D32F34;color:#fff;box-shadow:0 0 0 100vmax #D32F34;clip-path:inset(0 -100vmax)}
+.hero h1{margin-left:auto;margin-right:auto;max-width:14ch}
+.hero .lede{margin-left:auto;margin-right:auto;color:rgba(255,255,255,.92)}
+.hero .btn{background:#fff;color:#B3262B}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.hero :focus-visible{outline-color:#fff}
+#games{--ink:#101828;--muted:#566074;--line:#DDE3EE;--surface:#fff;--brand:#D32F34;--on-brand:#fff;background:#fff;color:var(--ink);border-top:0;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 1.25rem;max-width:12ch}
+.lede{color:var(--muted);max-width:34rem;font-size:1.2rem;margin:0 0 2rem}
+.btn{display:inline-block;background:var(--brand);color:var(--on-brand);font-weight:600;text-decoration:none;padding:.85rem 1.5rem;border-radius:999px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);margin-left:.5rem}
+section{padding:4rem 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-.025em;margin:0 0 2rem;font-weight:800}
+.app{display:grid;grid-template-columns:5rem 1fr auto;gap:1.5rem;align-items:center;padding:1.5rem 0}
+.icon{width:5rem;height:5rem;border-radius:24%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.icon svg{width:2.6rem;height:2.6rem}
+.icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.app h3{margin:0;font-size:1.35rem;letter-spacing:-.01em}
+.app p{margin:.25rem 0 0;color:var(--muted);max-width:40rem}
+.meta{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+.about{display:flex;gap:2.5rem;align-items:center;max-width:46rem}
+.about .mark{width:9rem;height:9rem}
+.about p{margin:0 0 1rem;max-width:34rem}
+.contact a.mail{font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:800;letter-spacing:-.02em;color:var(--brand);text-decoration:none;word-break:break-all}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between}
+footer a{margin-right:1.25rem}
+@media (max-width:760px){
+  .about{flex-direction:column;align-items:flex-start}
+  .app{grid-template-columns:4rem 1fr}.app .btn{grid-column:1/-1;text-align:center}
+  .icon{width:4rem;height:4rem}
+  nav a{margin-left:1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top" aria-label="RHYN Studio home">
+      <span class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="39" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="44" fill="var(--brand)">R</text></svg><img src="RedLogo.png" alt="" onerror="this.remove()"></span>
+      RHYN Studio
+    </a>
+    <nav aria-label="Main"><a href="#games">Games</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Simple puzzles. Hard to put down.</h1>
+        <p class="lede">RHYN Studio makes puzzle games for Android that test your creativity and problem-solving. Easy to learn, tricky to master.</p>
+        <a class="btn" href="#games">Play our game</a><a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <section id="games">
+      <h2>Our games</h2>
+      <article class="app">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="10" fill="var(--brand)"/></svg><img src="PushOutIcon.png" alt="" onerror="this.remove()"></div>
+        <div>
+          <h3>Push Out</h3>
+          <p>Swipe, slide and push every block off the grid. You are a red cube. Hit a grey block and it keeps sliding, but slide off the edge yourself and the level restarts.</p>
+          <div class="meta">Puzzle · Free with ads · Plays offline · Rated 3+</div>
+        </div>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.RHYNStudio.PushOut">Get it on Google Play</a>
+      </article>
+    </section>
+
+    <section id="about">
+      <h2>About RHYN Studio</h2>
+      <div class="about">
+        <span class="mark"><svg viewBox="0 0 48 48" role="img" aria-label="RHYN Studio logo"><text x="24" y="39" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="44" fill="var(--brand)">R</text></svg><img src="RedLogo.png" alt="RHYN Studio logo" onerror="this.remove()"></span>
+        <div>
+          <p>RHYN Studio is an independent game studio based in Malaysia. We build simple, challenging puzzle games with clean visuals and short levels.</p>
+          <p>Push Out is our first game, and we keep improving it with new levels, new mechanics and bug fixes based on player feedback.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Support and contact</h2>
+      <p>Found a bug or have an idea for a level? Email us and tell us your device and Android version.</p>
+      <a class="mail" href="mailto:rhynstudio@gmail.com">rhynstudio@gmail.com</a>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 RHYN Studio. Android and Google Play are trademarks of Google LLC.</span>
+    <span><a href="https://sites.google.com/view/rhyn-pushout-privacy-policy/home">Push Out privacy policy</a><a href="https://play.google.com/store/apps/dev?id=5044226471451974264">Developer page on Google Play</a></span>
+  </div>
+</footer>
+</body>
+</html>
